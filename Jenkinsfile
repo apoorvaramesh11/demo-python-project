@@ -11,7 +11,8 @@ pipeline {
 	   stage("Build"){
 		steps {
 		   sh 'docker build -t python-img .'
-		}				
+		}	
+	    }			
 
 	   stage("Login to DockerHub") {
 		steps {
