@@ -1,0 +1,30 @@
+pipeline {
+	agent any 
+
+	stages{
+	   stage("Cloning"){
+		steps {
+		   git branch: 'main', url: 'https://github.com/apoorvaramesh11/demo-python-project.git'
+		    }
+		}
+
+	   stage("Build"){
+		steps {
+		   sh 'docker build -t python-img .'
+		}				
+
+	   stage("Login to DockerHub") {
+		steps {
+
+		  withCredentials([
+			usernamePassword(
+			 credentialsId: 'DOCKERHUB_ID',
+			 passwordVariable: 'DOCKER_PASS',
+			 usernameVariable: 'DOCKER_USER'
+			)]) {
+    			sh '''
+				echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
+			   '''
+		}
+
+}
