@@ -33,8 +33,8 @@ pipeline {
 		stage("Push docker image") {
 			steps {
 				sh '''
-					Docker tag python-img apoorvar12/python-img
-					Docker push apoorvar12/python-img
+					docker tag python-img apoorvar12/python-img
+					docker push apoorvar12/python-img
 					'''				
 			}
 		}
