@@ -41,7 +41,7 @@ pipeline {
 
 		stage ("Run container") {
 			steps {
-				sh 'docker run -it --name cont-1 -p 5000:5000 python-img:latest '
+				sh 'docker run -it --name cont-1 -p 5000:5000 python-img:latest'
 
 			}
 		}
