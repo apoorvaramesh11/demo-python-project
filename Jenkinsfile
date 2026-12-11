@@ -1,6 +1,12 @@
 pipeline {
 	agent any 
 
+	environment {
+		IMAGE_NAME = "apoorvar12/python-img"
+		TAG = "${BUILD_NUMBER}" 
+		FULL_IMAGE = "${IMAGE_NAME}:${TAG}"
+	}
+
 	stages{
 	   stage("Cloning"){
 		steps {
@@ -10,7 +16,7 @@ pipeline {
 
 	   stage("Build"){
 		steps {
-		   sh 'docker build -t python-img .'
+		   sh 'docker build -t  ${FULL_IMAGE} .'
 		}	
 	    }			
 
@@ -33,15 +39,14 @@ pipeline {
 		stage("Push docker image") {
 			steps {
 				sh '''
-					docker tag python-img apoorvar12/python-img
-					docker push apoorvar12/python-img
+					docker push ${FULL_IMAGE}
 					'''				
 			}
 		}
 
 		stage ("Run container") {
 			steps {
-				sh 'docker run -it -d --name cont-1 -p 5000:5000 python-img:latest'
+				sh 'docker run -it -d --name cont-1 -p 5000:5000 ${FULL_IMAGE}'
 
 			}
 		}
