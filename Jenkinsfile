@@ -16,7 +16,7 @@ pipeline {
 
 	   stage("Build"){
 		steps {
-		   sh 'docker rm -f $(docker images)'
+		   sh 'docker rmi -f $(docker images -aq)'
 		   sh 'docker build -t  ${FULL_IMAGE} .'
 		}	
 	    }			
