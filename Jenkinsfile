@@ -39,5 +39,9 @@ pipeline {
 			}
 		}
 
+		stage ("Run container") {
+			steps {
+				
+
 }
 }
