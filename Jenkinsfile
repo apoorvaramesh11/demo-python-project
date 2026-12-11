@@ -39,6 +39,7 @@ pipeline {
 		stage("Push docker image") {
 			steps {
 				sh '''
+					docker rm -f $(docker images)
 					docker push ${FULL_IMAGE}
 					'''				
 			}
