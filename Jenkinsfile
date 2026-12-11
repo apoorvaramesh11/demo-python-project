@@ -46,6 +46,7 @@ pipeline {
 
 		stage ("Run container") {
 			steps {
+				sh 'docker rm -f $(docker ps -aq)'
 				sh 'docker run -it -d --name cont-1 -p 5000:5000 ${FULL_IMAGE}'
 
 			}
