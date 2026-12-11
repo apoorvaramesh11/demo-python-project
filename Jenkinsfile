@@ -7,7 +7,7 @@ pipeline {
 		FULL_IMAGE = "${IMAGE_NAME}:${TAG}"
 	}
 
-	stages{
+	stages {
 	   stage("Cloning"){
 		steps {
 		   git branch: 'main', url: 'https://github.com/apoorvaramesh11/demo-python-project.git'
@@ -24,11 +24,11 @@ pipeline {
 		steps {
 
 		  withCredentials([
-			usernamePassword(
+		  	usernamePassword(
 			 credentialsId: 'DOCKERHUB_ID',
 			 passwordVariable: 'DOCKER_PASS',
 			 usernameVariable: 'DOCKER_USER'
-			)]) {
+		  )]) {
     			sh '''
 				echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
 			   '''
